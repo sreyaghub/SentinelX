@@ -5,7 +5,6 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.35-red?style=flat-square&logo=streamlit)
 ![Flask](https://img.shields.io/badge/Flask-3.0-black?style=flat-square&logo=flask)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 ---
 
@@ -24,16 +23,6 @@ SentinelX is a full-stack intrusion detection and prevention system built in Pyt
 - 📊 **Live dashboard** — real-time Streamlit GUI with charts, event logs, and IP manager
 - 🔌 **REST API** — 6 endpoints for integration with other tools
 - 💾 **Persistent logging** — all events stored in SQLite database
-
----
-
-## 🖥️ Dashboard Preview
-
-> Dashboard showing live threat level, metrics, severity breakdown chart, top attack sources, and event log.
-
-| Dashboard | Event Log | Blocked IPs |
-|---|---|---|
-| Live metrics + charts | Filterable event table | One-click IP unblock |
 
 ---
 
@@ -57,7 +46,7 @@ SentinelX is a full-stack intrusion detection and prevention system built in Pyt
 SentinelX/
 ├── monitor.py          # Core engine — packet sniffer, threat detector, REST API
 ├── dashboard.py        # Streamlit GUI dashboard
-├── db_interceptor.py   # Drop-in database wrapper — blocks SQL injection
+├── dbinceptor.py       # Drop-in database wrapper — blocks SQL injection
 ├── requirements.txt    # Python dependencies
 └── README.md
 ```
@@ -88,11 +77,7 @@ You need **two terminals** running at the same time:
 
 **Terminal 1 — Start the backend:**
 ```bash
-# Demo mode (no admin rights needed)
 python monitor.py --demo
-
-# Real packet capture (requires admin/sudo)
-sudo python monitor.py
 ```
 
 **Terminal 2 — Launch the dashboard:**
@@ -117,22 +102,9 @@ The backend runs on `http://localhost:5000`
 | POST | `/api/check_query` | Scan a SQL query for injection |
 | GET | `/api/db_queries` | All logged DB queries |
 
-**Example:**
-```bash
-# Get live stats
-curl http://localhost:5000/api/stats
-
-# Check a query for SQL injection
-curl -X POST http://localhost:5000/api/check_query \
-  -H "Content-Type: application/json" \
-  -d '{"query": "SELECT * FROM users WHERE id=1 OR 1=1"}'
-```
-
 ---
 
 ## 🔐 Threat Detection
-
-SentinelX detects and responds to the following attacks:
 
 | Attack | Detection Method | Response |
 |---|---|---|
@@ -144,48 +116,10 @@ SentinelX detects and responds to the following attacks:
 
 ---
 
-## 🗄️ Database Interceptor Usage
-
-Replace your normal database connection with `SafeConnection` to automatically block SQL injection:
-
-```python
-from db_interceptor import SafeConnection
-
-# Any injection attempt is blocked and logged automatically
-with SafeConnection("myapp.db", source="webapp") as conn:
-    conn.execute("SELECT * FROM users WHERE id=?", (user_id,))
-```
-
----
-
-## 📊 Sample API Response
-
-```json
-{
-  "total_events": 847,
-  "critical": 15,
-  "warnings": 34,
-  "blocked_ips": 4,
-  "sqli_attempts": 7,
-  "threat_level": "high",
-  "top_sources": [
-    {"ip": "192.168.1.100", "count": 10},
-    {"ip": "10.0.0.44",     "count": 9}
-  ]
-}
-```
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
-
----
-
 ## 👤 Author
 
 **Sreya** — [@sreyaghub](https://github.com/sreyaghub)
 
 ---
 
+> Built as part of a Cybersecurity & Database Security project — 2025
